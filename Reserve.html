@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrio Booking</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
+  body {
+    background: #000;
+    color: #e0c260;
+  }
+ .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(17,17,17,0.85);
+    color: #e0c260;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 9999; /* فوق كل شيء */
+    box-shadow: 0 4px 10px rgba(224,194,96,0.4);
+    transition: 0.3s;
+  }
+  .back-btn:hover {
+    background: rgba(17,17,17,1);
+    color: #fff;
+    transform: scale(1.05);
+  }
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 80vh;
+    background: url('images/resta-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+  }
+  .hero::before {
+    content:"";
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+    z-index:0;
+  }
+  .hero-content {
+    position: relative;
+    z-index:1;
+    max-width: 800px;
+  }
+  .hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 50px;
+    color: #e0c260;
+  }
+  .hero-content .down-arrow {
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(10px); }
+    60% { transform: translateY(5px); }
+  }
+
+  /* Booking Form Section */
+  .booking-form-section {
+    display: flex;
+    justify-content: center;
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #11111149 0%, #1a1a1a4d 100%);
+  }
+  .booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    background: rgba(10, 10, 10, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(224, 194, 96, 0.103);
+    transition: transform 0.3s;
+  }
+  .booking-form:hover {
+    transform: translateY(-5px);
+  }
+  .booking-form input, .booking-form select {
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: rgba(17,17,17,0.85);
+    color: #e0c260;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+  .booking-form input:hover, .booking-form select:hover {
+    background-color: rgba(17,17,17,0.95);
+    box-shadow: 0 0 10px rgba(224,194,96,0.6);
+    border-color: #e0c260;
+  }
+  .booking-form input:focus, .booking-form select:focus {
+    border-color: #e0c260;
+    box-shadow: 0 0 15px #e0c260;
+    outline: none;
+  }
+  .booking-form button {
+    grid-column: span 2;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    background: #e0c260;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(224,194,96,0.4);
+  }
+  .booking-form button:hover {
+    background: #fff;
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(224,194,96,0.6);
+  }
+
+  /* Footer */
+  footer {
+    background-color: #111;
+    color: #ccc;
+    padding: 0px 20px 20px;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+  }
+  .footer-top .left, .footer-top .center, .footer-top .right {
+    flex:1;
+    text-align: center;
+    margin:10px 0;
+  }
+  .footer-top .left { text-align:left; font-weight:bold; font-size:1.1rem; color:#e0c260; }
+  .footer-top .center { text-align:center; font-style:italic; color:#e0c260; }
+  .footer-top .right { text-align:right; }
+  .footer-top .right a {
+    color:#e0c260;
+    margin-left:10px;
+    font-size:1.3rem;
+    text-decoration:none;
+    transition:0.3s;
+  }
+  .footer-top .right a:hover { color:#fff; }
+  .footer-bottom {
+    text-align:center;
+    margin-top:20px;
+    font-size:0.9rem;
+    color:#888;
+  }
+
+  @media(max-width:700px){
+    .booking-form { grid-template-columns: 1fr; }
+    .booking-form button { grid-column: span 1; }
+    .footer-top { flex-direction: column; }
+    .footer-top .left, .footer-top .center, .footer-top .right { text-align:center; }
+  }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-btn"><i class="fa fa-arrow-left"></i> Back</a>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Nutrio Restaurant</h1>
+    <p>Delight in a luxurious dining experience with our exquisite dishes.</p>
+    <div class="down-arrow" onclick="scrollToForm()">
+      <i class="fa fa-chevron-down"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Form -->
+<section class="booking-form-section" id="bookingForm">
+  <form class="booking-form">
+    <input type="text" placeholder="Name" required>
+    <input type="text" placeholder="Surname" required>
+    <input type="tel" placeholder="Phone" required>
+    <input type="email" placeholder="Email" required>
+    <input type="number" placeholder="Guests" min="1" required>
+    <input type="date" required>
+    <input type="time" required>
+    <button type="submit">Book Now</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="left">Nutrio Restaurant</div>
+    <div class="center">Thank you for dining with us!</div>
+    <div class="right">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Nutrio Restaurant. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  function scrollToForm() {
+    document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
