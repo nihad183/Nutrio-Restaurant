@@ -25,12 +25,26 @@ nav {
   z-index: 10;
 }
 
-.logo {
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text {
   font-size: 1.8rem;
   font-weight: bold;
   color: #f4c842;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
+
 
 /* Desktop menu */
 .nav-menu {

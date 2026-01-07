@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us |  Nutrio Restaurant</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* Common styles */
@@ -41,10 +43,24 @@
   transform: translateX(-3px);
 }
 
-/* اللوجو */
-.nav-left .logo {
-  font-size: 1.3rem;
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.8rem;
   font-weight: bold;
+  color: #f4c842;
+  letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 
@@ -203,7 +219,11 @@
  <nav class="navbar">
   <div class="nav-left">
     <a href="index.html" class="back-arrow">&#8592;</a>
-    <div class="logo">Nutrio Restaurant</div>
+      <div class="logo-container">
+  <img src="images/logo.png" alt="Nutrio Logo" class="logo-img">
+  <span class="logo-text">Nutrio Restaurant</span>
+</div>
+
   </div>
 </nav>
 
